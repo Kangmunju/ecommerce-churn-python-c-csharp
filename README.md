@@ -2,6 +2,10 @@
 
 🌐 **[대시보드 바로가기](https://ecommerce-churn-python-c-csharp.streamlit.app/)** · 📄 **[한계 기록](LIMITS.md)** · 📄 **[가이드와 달라진 점](DEVIATIONS.md)**
 
+[![CI](https://github.com/Kangmunju/ecommerce-churn-python-c-csharp/actions/workflows/ci.yml/badge.svg)](https://github.com/Kangmunju/ecommerce-churn-python-c-csharp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+자동 시험(CI)은 데이터 없이 도는 87개를 실행함. 실제 데이터로 파이썬 정답지와 맞추는 28개는 데이터가 저장소에 없어 CI 에서 건너뛰고, 로컬에서 전체 115개 통과를 확인함.
+
 <p align="center">
   <a href="https://ecommerce-churn-python-c-csharp.streamlit.app/"><img src="docs/images/app_overview.png" width="49%" alt="대시보드 프로젝트 개요 탭: 문제 정의 타임라인과 정제 퍼널"></a>
   <a href="https://ecommerce-churn-python-c-csharp.streamlit.app/"><img src="docs/images/app_calculator.png" width="49%" alt="대시보드 기대이익 계산기 탭: 임계값별 기대이익 곡선"></a>
@@ -133,6 +137,8 @@ UCI Machine Learning Repository — Online Retail II (CC BY 4.0)
 
 ```
 run_all.py                         Python 전체 파이프라인 (어느 위치에서 실행해도 동작)
+LICENSE                            MIT 라이선스 (코드)
+.github/workflows/ci.yml           push 마다 C# 시험을 자동 실행 (데이터가 필요한 28개는 건너뜀)
 LIMITS.md                          C 에서 부딪힌 한계와 C# 에서 확인한 것
 DEVIATIONS.md                      원본 가이드·파이썬 정답지와 달라진 점 + 가이드 숫자 검증 결과
 src/download_data.py               원본 다운로드 + 무결성 확인
@@ -176,3 +182,8 @@ reports/                           분석 결과 CSV·그림·데이터 접근 �
 - MLP 수치는 라이브러리 버전·플랫폼에 따라 소수점 아래가 달라질 수 있음. 결론(로지스틱과 구분되지 않는다)은 시드를 바꿔도 같음.
 - 학습/시험 분할은 파이썬의 무작위 분할 결과(`reference_split.csv`)를 C 와 C# 이 읽어 씀. 분할은 파이썬에 의존함.
 - C·C# 구현에서 겪은 한계는 [LIMITS.md](LIMITS.md), 원본 가이드와 정답지와 달라진 점은 [DEVIATIONS.md](DEVIATIONS.md) 에 있음.
+
+## 라이선스
+
+- 코드: MIT 라이선스 ([LICENSE](LICENSE))
+- 데이터: UCI Online Retail II, CC BY 4.0 · 출처와 인용은 [reports/DATA_ACCESS.md](reports/DATA_ACCESS.md) 에 있음. 원본 데이터는 저장소에 포함하지 않음.

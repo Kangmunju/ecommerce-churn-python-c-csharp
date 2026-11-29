@@ -1,0 +1,24 @@
+# push 와 pull request 마다 C# 시험을 자동으로 실행함
+#
+# 이 저장소에는 데이터 파일이 없어서(data/ 는 올리지 않음), 실제 데이터로 파이썬 정답지와 맞추는
+# [DataFact] 시험 28개는 건너뜀. 데이터 없이 도는 시험 87개만 실행함.
+# 전체 115개 통과는 데이터가 있는 로컬에서 확인함.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  csharp-tests:
+    # 지금까지 검증한 환경(Windows)과 맞춤. Linux 는 아직 확인하지 않음
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: 시험 실행
+        run: dotnet test csharp/Churn.sln -c Release
