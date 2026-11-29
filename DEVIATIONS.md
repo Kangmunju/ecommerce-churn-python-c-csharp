@@ -49,7 +49,7 @@
 | 23 | `features.py` | 고객 집합·결측·중복 인덱스 assert | 에러 없이 틀리는 것을 막음 |
 | 24 | `a5_profit.py` | 임계값을 학습셋 out-of-fold 확률에서 골라 test 에 적용하는 검증, 보정(calibration) 표, 민감도에 "실행/사실상 손익분기/하지 말 것" 권고 | 가이드가 "함정 2/함정 1"로 경고만 하고 직접 확인하지 않은 부분. 결과: OOF 로 골라도 £6,909 로 £734 이득 주장은 유지됨 |
 | 25 | `a6_mlp_pitfalls.py` | AUC 표집 오차(Hanley-McNeil) 출력 | 작은 차이를 해석하는 근거 |
-| 26 | 환경 | Python 3.14.6 / numpy 2.5.3 / pandas 3.0.6 / scikit-learn 1.9.1 로 고정, Windows 11 에서 클린 상태 전체 재현 148.7초 | 가이드의 41.2초는 Apple Silicon 기준. 엑셀 파싱이 79초(가이드 16.5초)로 가장 큼 |
+| 26 | 환경 | Python 3.14.6 / numpy 2.5.3 / pandas 3.0.6 / scikit-learn 1.9.1 로 고정, Windows 11 에서 클린 상태 전체 재현 148.7초 (a7, a8 추가 전 기준) | 가이드의 41.2초는 Apple Silicon 기준. 엑셀 파싱이 79초(가이드 16.5초)로 가장 큼 |
 
 ## C·C# 구현에서 알게 된 파이썬 정답지와의 차이
 

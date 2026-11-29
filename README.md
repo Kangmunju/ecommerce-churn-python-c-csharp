@@ -81,7 +81,7 @@
 ```powershell
 python -m venv .venv ; .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python run_all.py            # 다운로드 → 적재 → 정제 → 라벨 → 피처 → 학습 → 분석 (약 2.5분, 첫 실행의 다운로드 제외)
+python run_all.py            # 다운로드 → 적재 → 정제 → 라벨 → 피처 → 학습 → 분석 (약 3분, 첫 실행의 다운로드 제외)
 ```
 
 - 필요 사양: 디스크 약 300MB, Python 3.14 에서 검증 (`requirements.txt` 는 검증한 버전으로 고정).
