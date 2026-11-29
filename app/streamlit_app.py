@@ -16,6 +16,7 @@ import textwrap
 from pathlib import Path
 
 import altair as alt
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -254,6 +255,28 @@ def advice_of(best_profit: float) -> str:
     if best_profit >= MIN_WORTH:
         return "실행"
     return "사실상 손익분기"
+
+
+# 부트스트랩: 시험 고객을 다시 뽑아 이익이 얼마나 흔들리는지 봄 (analysis/a8_profit_bootstrap.py 와 같은 방식과 시드)
+BOOT_COUNT = 5000
+BOOT_SEED = 42
+
+
+@st.cache_data
+def bootstrap_counts(n: int) -> np.ndarray:
+    """고객 n 명을 BOOT_COUNT 번 다시 뽑을 때 고객마다 몇 번 뽑혔는지 센 표. 한 번만 만들어 두고 계속 씀."""
+    rng = np.random.default_rng(BOOT_SEED)
+    return rng.multinomial(n, np.full(n, 1 / n), size=BOOT_COUNT).astype(np.int16)
+
+
+def bootstrap_profits(
+    y: np.ndarray, p: np.ndarray, thresholds: np.ndarray, value_tp: float, value_fp: float
+) -> np.ndarray:
+    """고객을 다시 뽑을 때마다의 임계값별 기대이익. 모양은 (다시 뽑은 횟수, 임계값 수)."""
+    sent = p[:, None] >= thresholds[None, :]
+    gain = np.where(y == 1, value_tp, value_fp)
+    per_customer = sent * gain[:, None]  # 고객 한 명이 임계값마다 만드는 이익
+    return bootstrap_counts(len(y)) @ per_customer
 
 
 # ============================================================
@@ -558,6 +581,36 @@ with tab1:
         )
         st.altair_chart(styled(line + zero + marker, 340), width="stretch")
         st.caption("주황 점 · 이익이 가장 큰 임계값  /  점선 · 이익 0")
+
+    # ---- 통계적 불확실성: 시험 고객을 다시 뽑았을 때의 95% 범위 ----
+    boot = bootstrap_profits(
+        test["y"].to_numpy(), test["p_logit"].to_numpy(), curve["임계값"].to_numpy(), value_tp, value_fp
+    )
+    best_i = int(curve["기대이익"].idxmax())
+    half_i = int(np.flatnonzero((curve["임계값"] == 0.50).to_numpy())[0])
+    low, high = np.percentile(boot[:, best_i], [2.5, 97.5])
+    best_share = float((boot.argmax(axis=1) == best_i).mean())  # 다시 뽑을 때 이 임계값이 가장 컸던 비율
+
+    if best_i == half_i:
+        diff_value = "-"
+        diff_sub = "최적 임계값이 0.50 과 같음"
+    else:
+        diff_low, diff_high = np.percentile(boot[:, best_i] - boot[:, half_i], [2.5, 97.5])
+        diff_value = money(best_profit - half_profit)
+        diff_sub = f"95% 범위 {money(diff_low)} – {money(diff_high)}"
+
+    st.markdown(f"**통계적 불확실성** · 시험 고객 {len(test):,}명을 {BOOT_COUNT:,}번 다시 뽑았을 때")
+    stat_grid(
+        [
+            stat_card("최적 이익의 95% 범위", f"{money(low)} – {money(high)}", f"추정값 {money(best_profit)}"),
+            stat_card("임계값 0.50 과의 차이", diff_value, diff_sub),
+            stat_card("최적으로 뽑힌 비율", f"{best_share:.0%}", "다시 뽑을 때 이 임계값의 이익이 가장 큰 비율"),
+        ]
+    )
+    st.caption(
+        "가정(반응률, 마진, 쿠폰 원가)이 틀릴 때의 불확실성은 포함하지 않음 → 아래 민감도 표 · "
+        "최적 임계값을 같은 고객에서 골랐으므로 실제 범위는 이보다 넓을 수 있음"
+    )
 
     with st.expander("기본 가정에서 파이썬이 확인한 결과"):
         st.markdown(

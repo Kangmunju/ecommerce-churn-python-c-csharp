@@ -35,6 +35,7 @@ STEPS = [
     ("a5 기대이익", "analysis/a5_profit.py"),
     ("a6 MLP 함정", "analysis/a6_mlp_pitfalls.py"),
     ("a7 트리 계열 비교", "analysis/a7_tree_models.py"),
+    ("a8 기대이익 신뢰구간", "analysis/a8_profit_bootstrap.py"),
 ]
 
 
