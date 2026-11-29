@@ -34,6 +34,7 @@ STEPS = [
     ("a4 생존편향", "analysis/a4_survivorship.py"),
     ("a5 기대이익", "analysis/a5_profit.py"),
     ("a6 MLP 함정", "analysis/a6_mlp_pitfalls.py"),
+    ("a7 트리 계열 비교", "analysis/a7_tree_models.py"),
 ]
 
 

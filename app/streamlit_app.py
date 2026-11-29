@@ -43,6 +43,7 @@ TEAL = "#0F766E"
 ORANGE = "#EA580C"
 AMBER = "#F59E0B"
 GRAY = "#94A3B8"
+LIGHT_TEAL = "#2DD4BF"
 GREEN = "#15803D"
 RED = "#DC2626"
 # 언어마다 정한 색 (첫 화면의 이름표와 세 언어 탭에서 같은 색을 씀)
@@ -367,16 +368,29 @@ with tab0:
 
     scores = scores.assign(모델=scores["model"].map(lambda v: re.sub(r"^\d+\.\s*", "", str(v)).replace("'", "")))
     scores = scores.assign(구분=["기준선", "기준선", "모델", "모델"])
+
+    # 트리 계열은 a7 분석 결과에서 가져옴 (첫 줄은 기준인 로지스틱이라 빼고, 같은 학습/시험 분할의 시험 AUC 를 씀)
+    trees = load_csv(str(REPORTS / "a7_tree_models.csv")).iloc[1:]
+    trees = pd.DataFrame({"모델": trees["모델"], "AUC": trees["시험 AUC"], "구분": "트리 계열"})
+    scores = pd.concat([scores[["모델", "AUC", "구분"]], trees], ignore_index=True)
     scores = scores.assign(라벨=scores["AUC"].map(lambda v: f"{v:.4f}"))
+
     base = alt.Chart(scores).encode(y=alt.Y("모델:N", sort=None, title=None, axis=alt.Axis(labelLimit=320)))
     bars = base.mark_bar(clip=True).encode(
         x=alt.X("AUC:Q", scale=alt.Scale(domain=[0.5, 0.85])),
-        color=alt.Color("구분:N", scale=alt.Scale(domain=["기준선", "모델"], range=[GRAY, TEAL]), legend=None),
+        color=alt.Color(
+            "구분:N",
+            scale=alt.Scale(domain=["기준선", "모델", "트리 계열"], range=[GRAY, TEAL, LIGHT_TEAL]),
+            legend=None,
+        ),
         tooltip=["모델", alt.Tooltip("AUC:Q", format=".4f")],
     )
     labels = base.mark_text(align="left", dx=6, fontSize=13).encode(x="AUC:Q", text="라벨:N")
-    st.altair_chart(styled(bars + labels, 210), width="stretch")
-    st.caption("회색 · 기준선(다수 클래스, 규칙 하나)  /  청록 · 모델  /  MLP 는 로지스틱과 구분되지 않음 (시드 10개 평균 0.7836 vs 0.7818)")
+    st.altair_chart(styled(bars + labels, 300), width="stretch")
+    st.caption(
+        "회색 · 기준선(다수 클래스, 규칙 하나)  /  청록 · 로지스틱과 MLP  /  연한 청록 · 트리 계열(튜닝 없음)  /  "
+        "MLP 와 트리 계열 모두 로지스틱과 구분되지 않음 (AUC 표집 오차 약 0.012)"
+    )
     st.divider()
 
     # ---- 4. 무엇이 이탈을 만드는가 ----

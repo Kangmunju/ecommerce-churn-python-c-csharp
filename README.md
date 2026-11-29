@@ -42,6 +42,8 @@
 
 **MLP 가 로지스틱을 이겼다고 말하지 않음.** 시드 10개의 MLP AUC 는 0.7836 ± 0.0035 로 로지스틱(0.7818)과의 차이(+0.0018)가 시드 간 흔들림보다 작고, 이긴 시드는 10개 중 6개임.
 
+**트리 계열도 같은 결론임.** 랜덤 포레스트와 Gradient Boosting(기본값, 규제 강함)을 같은 분할로 비교하면 로지스틱과의 시험 AUC 차이가 -0.0081 ~ +0.0117 로, 시험 고객 1,484명의 AUC 표집 오차(약 0.012)와 비슷하거나 작음. 튜닝은 하지 않았고 설정을 모두 기록함. → [reports/a7_tree_models.csv](reports/a7_tree_models.csv)
+
 ## Python · C · C# 결과 비교
 
 <a href="https://ecommerce-churn-python-c-csharp.streamlit.app/"><img src="docs/images/app_languages.png" width="70%" alt="대시보드 세 언어로 구현 탭: 단계별 구현 현황"></a>
@@ -155,6 +157,7 @@ analysis/a3_leakage.py             ★★ 시점 누수
 analysis/a4_survivorship.py        ★  생존편향
 analysis/a5_profit.py              ★★ 기대이익 임계값
 analysis/a6_mlp_pitfalls.py        ★  MLP 함정
+analysis/a7_tree_models.py         트리 계열(랜덤 포레스트, Gradient Boosting)과 비교
 tools/export_for_c.py              C·C# 입력과 파이썬 정답을 CSV 로 내보냄
 tools/expected_values.py           C 시험의 기대값을 계산해 출처를 남김
 tools/export_for_app.py            대시보드가 읽을 시험 고객의 정답과 예측 확률 CSV 를 만듦
