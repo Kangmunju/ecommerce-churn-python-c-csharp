@@ -2,10 +2,6 @@
 
 🌐 **[대시보드 바로가기](https://ecommerce-churn-python-c-csharp.streamlit.app/)** · 📄 **[한계 기록](LIMITS.md)** · 📄 **[가이드와 달라진 점](DEVIATIONS.md)**
 
-[![CI](https://github.com/Kangmunju/ecommerce-churn-python-c-csharp/actions/workflows/ci.yml/badge.svg)](https://github.com/Kangmunju/ecommerce-churn-python-c-csharp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
-자동 시험(CI)은 데이터 없이 도는 87개를 실행함. 실제 데이터로 파이썬 정답지와 맞추는 28개는 데이터가 저장소에 없어 CI 에서 건너뛰고, 로컬에서 전체 115개 통과를 확인함.
-
 <p align="center">
   <a href="https://ecommerce-churn-python-c-csharp.streamlit.app/"><img src="docs/images/app_overview.png" width="49%" alt="대시보드 프로젝트 개요 탭: 문제 정의 타임라인과 정제 퍼널"></a>
   <a href="https://ecommerce-churn-python-c-csharp.streamlit.app/"><img src="docs/images/app_calculator.png" width="49%" alt="대시보드 기대이익 계산기 탭: 임계값별 기대이익 곡선"></a>
@@ -117,6 +113,7 @@ dotnet test csharp/Churn.sln                           # xUnit 시험 115개
 ```
 
 - .NET SDK 9.0 이 필요함. 데이터 파일이 없으면 데이터를 쓰는 시험은 실패하지 않고 건너뜀.
+- push 마다 [GitHub Actions](https://github.com/Kangmunju/ecommerce-churn-python-c-csharp/actions/workflows/ci.yml) 가 시험을 자동으로 실행함. 저장소에 데이터가 없어서 데이터 없이 도는 87개만 실행하고, 실제 데이터로 파이썬 정답지와 맞추는 28개는 건너뜀. 전체 115개 통과는 데이터가 있는 로컬에서 확인함.
 
 **5. 대시보드 (Streamlit)**
 
