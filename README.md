@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://ecommerce-churn-python-c-csharp.streamlit.app/"><img src="docs/images/app_overview.png" width="49%" alt="대시보드 프로젝트 개요 탭: 문제 정의 타임라인과 정제 퍼널"></a>
-  <a href="https://ecommerce-churn-python-c-csharp.streamlit.app/"><img src="docs/images/app_calculator.png" width="49%" alt="대시보드 기대이익 계산기 탭: 임계값별 기대이익 곡선"></a>
+  <a href="https://ecommerce-churn-python-c-csharp.streamlit.app/"><img src="docs/images/app_calculator.png" width="49%" alt="대시보드 기대이익 계산기 탭: 임계값별 기대이익 곡선과 부트스트랩 95% 범위"></a>
 </p>
 
 거래 로그 106만 행으로 **"이 고객이 앞으로 6개월 안에 다시 살까"** 를 예측함.
